@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACCESS | un_nail (アンネイル)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome (アイコン用) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ----------------------------------
+       Base & Reset
+    ---------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      color: #333333;
+      background-color: #faf9f6; /* 上品で温かみのあるオフホワイト */
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: bottom;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ----------------------------------
+       Header
+    ---------------------------------- */
+    .header {
+      width: 100%;
+      padding: 30px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f2efe9;
+      border-bottom: 1px solid #e5e0d8;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+    }
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .nav-list {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+    .nav-list a {
+      transition: opacity 0.3s;
+    }
+    .nav-list a:hover {
+      opacity: 0.6;
+    }
+    .nav-list a.active {
+      color: #968c83; /* ニュアンスブラウン */
+      font-weight: 500;
+      border-bottom: 1.5px solid #968c83;
+      padding-bottom: 2px;
+    }
+
+    /* ----------------------------------
+       Main Layout & Spacing
+    ---------------------------------- */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-title h1 {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: #4a4643;
+      background-color: #e8e3dd; /* 上品なグレージュ */
+      padding: 8px 32px;
+      border-radius: 40px;      /* カプセル風の丸み */
+      margin-bottom: 12px; 
+    }
+    .page-title p {
+      font-size: 0.85rem;
+      color: #8c827a;
+      letter-spacing: 0.12em;
+    }
+
+    /* メイン画像 */
+    .access-hero-img-wrap {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .access-hero-img {
+      width: 100%;
+      max-width: 700px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    /* ----------------------------------
+       Access & Information Section
+    ---------------------------------- */
+    .access-category {
+      margin-bottom: 60px;
+    }
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: #5a544f;
+      padding: 10px 16px;
+      background-color: #f0ede8;
+      border-left: 3px solid #968c83;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 35px;
+    }
+
+    .text-block {
+      display: inline-block;
+    }
+
+    /* サロン基本情報テーブル風リスト */
+    .info-list {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 30px 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      margin-bottom: 50px;
+    }
+
+    .info-row {
+      display: flex;
+      padding: 18px 0;
+      border-bottom: 1px dashed #e5e0d8;
+      font-size: 0.9rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      width: 140px;
+      flex-shrink: 0;
+      color: #8c827a;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+    }
+
+    .info-value {
+      flex: 1;
+      color: #4a4643;
+      line-height: 1.8;
+    }
+
+    /* マップ埋め込みコンテナ */
+    .map-wrap {
+      width: 100%;
+      height: 380px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      background-color: #e8e3dd;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      /* マップのトーンをサロンの雰囲気に合わせて少し柔らかくするフィルター（お好みで調整可能） */
+      filter: grayscale(20%) opacity(0.9);
+    }
+
+    /* ご来店時の注意事項・補足 */
+    .access-notes {
+      margin-top: 60px;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+
+    .access-notes-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #5a544f;
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .access-notes ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    .access-notes li {
+      margin-bottom: 8px;
+    }
+
+    .access-notes li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ----------------------------------
+       Footer
+    ---------------------------------- */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.75rem;
+      color: #aaa;
+      border-top: 1px solid #eaeaea;
+    }
+
+    /* ----------------------------------
+       Responsive
+    ---------------------------------- */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .access-hero-img {
+        height: 220px;
+      }
+      .info-list {
+        padding: 20px 24px;
+      }
+      .info-row {
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 0;
+      }
+      .info-label {
+        width: 100%;
+        font-size: 0.8rem;
+      }
+      .map-wrap {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ <header class="header">
+  <div class="logo"><a href="index.html">un_nail</a></div>
+  <nav>
+    <ul class="nav-list">
+      <li><a href="index.html">TOP</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="stylist.html">STYLIST</a></li>
+      <li><a href="access.html">ACCESS</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    
+    <!-- ページタイトル（他ページと同デザイン） -->
+    <div class="page-title">
+      <h1>ACCESS</h1>
+      <p>サロン情報・アクセス</p>
+    </div>
+    
+    <!-- メインヒーロー画像 -->
+    <div class="access-hero-img-wrap">
+      <img src="images/Access.png" alt="un_nailサロンの看板とインテリア" class="access-hero-img">
+    </div>
+
+    <!-- サロン情報 -->
+    <section class="access-category">
+      <h2 class="category-title">SALON INFORMATION</h2>
+
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-label">サロン名</div>
+          <div class="info-value">un_nail（アンネイル）</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">所在地</div>
+          <div class="info-value">
+            <span class="text-block">〒150-0001</span> 
+            <span class="text-block">東京都渋谷区神宮前 X-X-X</span><br>
+            <span class="text-block">○◯ビル 301号室</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">最寄り駅</div>
+          <div class="info-value">
+            <span class="text-block">東京メトロ「表参道駅」</span><span class="text-block">A2出口より徒歩5分</span><br>
+            <span class="text-block">JR山手線「原宿駅」</span><span class="text-block">竹下口より徒歩8分</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">営業時間</div>
+          <div class="info-value">10:00 〜 19:00（最終受付 17:00）</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">定休日</div>
+          <div class="info-value">不定休（公式LINEにて毎月のお休みをお知らせしております）</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">設備</div>
+          <div class="info-value">リクライニングチェア 1席（完全個室プライベート空間）</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">お支払い方法</div>
+          <div class="info-value">現金 / クレジットカード（Visa, Mastercard, JCB, Amex） / 交通系IC / PayPAY</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- アクセスマップ -->
+    <section class="access-category">
+      <h2 class="category-title">LOCATION MAP</h2>
+
+      <div class="map-wrap">
+        <!-- 実際のGoogle Map embed用コードを入れる枠（ダミーマップを表示中） -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.747975472318!2d139.7073313!3d35.6671852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188ca298f24b2f%3A0x8e833481232847d!2z6KGoIOmBkyDmlLk!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- 注意事項・補足 -->
+    <div class="access-notes">
+      <h3 class="access-notes-title">【ご来店時のお願い】</h3>
+      <ul>
+        <li>完全予約制のプライベートサロンのため、ご予約時間より10分以上早いご来店はご遠慮いただけますようお願いいたします。</li>
+        <li>万が一遅刻される場合は、お早めに公式LINEまでご連絡をお願いいたします。ご連絡なく15分以上遅れる場合は、コースの変更や施術をお断りさせていただく場合がございます。</li>
+        <li>サロン専用の駐車場はございませんので、お車でお越しの際は近隣のコインパーキングをご利用ください。</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; un_nail All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

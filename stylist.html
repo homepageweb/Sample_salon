@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STYLIST | un_nail (アンネイル)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome (アイコン用) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ----------------------------------
+       Base & Reset
+    ---------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      color: #333333;
+      background-color: #faf9f6; /* 上品で温かみのあるオフホワイト */
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: bottom;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ----------------------------------
+       Header
+    ---------------------------------- */
+    .header {
+      width: 100%;
+      padding: 30px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f2efe9;
+      border-bottom: 1px solid #e5e0d8;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+    }
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .nav-list {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+    .nav-list a {
+      transition: opacity 0.3s;
+    }
+    .nav-list a:hover {
+      opacity: 0.6;
+    }
+    .nav-list a.active {
+      color: #968c83; /* ニュアンスブラウン */
+      font-weight: 500;
+      border-bottom: 1.5px solid #968c83;
+      padding-bottom: 2px;
+    }
+
+    /* ----------------------------------
+       Main Layout & Spacing
+    ---------------------------------- */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-title h1 {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: #4a4643;
+      background-color: #e8e3dd; /* 上品なグレージュ */
+      padding: 8px 32px;
+      border-radius: 40px;      /* カプセル風の丸み */
+      margin-bottom: 12px; 
+    }
+    .page-title p {
+      font-size: 0.85rem;
+      color: #8c827a;
+      letter-spacing: 0.12em;
+    }
+
+    /* メイン画像 */
+    .stylist-hero-img-wrap {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .stylist-hero-img {
+      width: 100%;
+      max-width: 700px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    /* ----------------------------------
+       Stylist Profile Section
+    ---------------------------------- */
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: #5a544f;
+      padding: 10px 16px;
+      background-color: #f0ede8;
+      border-left: 3px solid #968c83;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 40px;
+    }
+
+    .text-block {
+      display: inline-block;
+    }
+
+    /* プロフィールカード */
+    .profile-card {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      margin-bottom: 60px;
+    }
+
+    .profile-img-wrap {
+      width: 240px;
+      flex-shrink: 0;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: #eceae6;
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .stylist-role {
+      font-size: 0.75rem;
+      color: #968c83;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .stylist-name {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #4a4643;
+      margin-bottom: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .stylist-name-en {
+      font-size: 0.8rem;
+      color: #8c827a;
+      margin-bottom: 24px;
+      letter-spacing: 0.1em;
+    }
+
+    .stylist-message {
+      font-size: 0.88rem;
+      color: #555555;
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    /* スペシャリテ・こだわりリスト */
+    .specialty-box {
+      border-top: 1px dashed #e0dad3;
+      padding-top: 20px;
+    }
+
+    .specialty-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #5a544f;
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .specialty-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+
+    .specialty-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 6px;
+    }
+
+    .specialty-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: #968c83;
+    }
+
+    /* メッセージ・コンセプト補足 */
+    .stylist-notes {
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #666666;
+      text-align: center;
+      line-height: 2;
+    }
+
+    /* ----------------------------------
+       Footer
+    ---------------------------------- */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.75rem;
+      color: #aaa;
+      border-top: 1px solid #eaeaea;
+    }
+
+    /* ----------------------------------
+       Responsive
+    ---------------------------------- */
+    @media (max-width: 680px) {
+      .header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .stylist-hero-img {
+        height: 220px;
+      }
+      .profile-card {
+        flex-direction: column;
+        padding: 24px;
+        gap: 24px;
+      }
+      .profile-img-wrap {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+  <div class="logo"><a href="index.html">un_nail</a></div>
+  <nav>
+    <ul class="nav-list">
+      <li><a href="index.html">TOP</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="stylist.html">STYLIST</a></li>
+      <li><a href="access.html">ACCESS</a></li>
+    </ul>
+  </nav>
+</header>
+  <main class="container">
+    
+    <!-- ページタイトル（MENU・GALLERYページと同デザイン） -->
+    <div class="page-title">
+      <h1>STYLIST</h1>
+      <p>ネイリスト紹介</p>
+    </div>
+    
+    <!-- メインヒーロー画像 -->
+    <div class="stylist-hero-img-wrap">
+      <img src="images/Stylist.png" alt="施術を行うスタイリストの手元" class="stylist-hero-img">
+    </div>
+
+    <!-- スタイリストプロフィール -->
+    <section class="stylist-section">
+      <h2 class="category-title">OWNER NAILIST</h2>
+
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img src="images/Stylist.png" alt="ネイリストのプロフィール写真">
+        </div>
+        
+        <div class="profile-info">
+          <span class="stylist-role">Owner / Nailist</span>
+          <h3 class="stylist-name">佐々木 結衣</h3>
+          <p class="stylist-name-en">Yui Sasaki</p>
+
+          <p class="stylist-message">
+            <span class="text-block">都内サロンでの勤務を経て、</span>
+            <span class="text-block">プライベートサロン「un_nail」をオープン。</span><br>
+            <span class="text-block">お客様ひとりひとりの自爪の健康と、</span>
+            <span class="text-block">肌を美しく魅せる色合わせにこだわっています。</span><br>
+            <span class="text-block">日常にそっと馴染む、</span>
+            <span class="text-block">洗練された大人ネイルをご提案いたします。</span>
+          </p>
+
+          <div class="specialty-box">
+            <h4 class="specialty-title">得意なテイスト・技術</h4>
+            <ul class="specialty-list">
+              <li>肌なじみを考慮したパーソナルカラー調整</li>
+              <li>自爪を傷めない丁寧なウォーターケア・オフ</li>
+              <li>極細ラインや繊細なニュアンスアート</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- メッセージボックス -->
+    <div class="stylist-notes">
+      <p>
+        <span class="text-block">「爪が薄くて伸ばせない」</span>
+        <span class="text-block">「自分に似合う色が分からない」など、</span><br>
+        <span class="text-block">手元のお悩みがございましたら</span>
+        <span class="text-block">何でも気軽にご相談ください。</span>
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; un_nail All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

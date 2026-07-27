@@ -1,0 +1,396 @@
+/* ==========================================
+   Base Settings & Reset
+   ========================================== */
+:root {
+    --bg-color: #f9f8f6;      /* 淡いグレージュ */
+    --main-color: #968c83;    /* 落ち着いたニュアンスブラウン */
+    --text-color: #4a4643;    /* 柔らかい黒 */
+    --font-base: 'Noto Sans JP', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-base);
+    font-weight: 300;
+    line-height: 1.8;
+    letter-spacing: 0.08em;
+}
+
+/* 画像の基本設定 */
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+/* 意味のカタマリで改行を防ぐ */
+.text-block {
+    display: inline-block;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--main-color);
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: 0.15em;
+}
+
+/* ==========================================
+   Header & Navigation (他ページと共通化)
+   ========================================== */
+.header {
+    width: 100%;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f2efe9; /* 淡い上品なグレージュ */
+    border-bottom: 1px solid #e5e0d8;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+}
+
+.logo a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--text-color);
+    letter-spacing: 0.1em;
+    transition: opacity 0.3s;
+}
+
+.nav-list a:hover {
+    opacity: 0.6;
+}
+
+.nav-list a.active {
+    color: var(--main-color);
+    font-weight: 500;
+    border-bottom: 1.5px solid var(--main-color);
+    padding-bottom: 2px;
+}
+
+/* ==========================================
+   Main Visual
+   ========================================== */
+.mv {
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.mv-image-wrap {
+    width: 100%;
+    max-width: 800px; /* 他ページのメイン画像と合わせた上品な幅設定 */
+    margin: 40px auto 40px;
+    padding: 0 20px;
+}
+
+.mv-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 8px; /* 他ページのメイン画像と同様の角丸 */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.mv-copy-wrap {
+    padding: 0 24px;
+}
+
+.mv-copy {
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 2;
+    text-align: center;
+    color: var(--text-color);
+}
+/* ==========================================
+   Concept
+   ========================================== */
+.concept {
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.concept-text {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.concept-image-wrap {
+    margin-top: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.concept-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+/* ==========================================
+   Navigation Cards
+   ========================================== */
+.navigation-cards {
+    padding: 20px 0 60px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.nav-card {
+    text-decoration: none;
+    color: var(--text-color);
+    text-align: center;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-card:hover {
+    opacity: 0.85;
+    transform: translateY(-3px);
+}
+
+.card-img-wrap {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    background-color: #eceae6;
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   CTA Section
+   ========================================== */
+.cta {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 60px 24px;
+}
+
+.cta-text {
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.btn-reservation {
+    display: inline-block;
+    padding: 14px 40px;
+    background-color: var(--main-color);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    border-radius: 2px;
+    transition: background-color 0.3s;
+}
+
+.btn-reservation:hover {
+    background-color: #7d746c;
+}
+
+/* ==========================================
+   Footer
+   ========================================== */
+.footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 0.75rem;
+    color: var(--main-color);
+    border-top: 1px solid #e2ded9;
+}
+
+/* ==========================================
+   Responsive (スマホ対応: 768px以下)
+   ========================================== */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 24px;
+    }
+
+    .nav ul {
+        gap: 16px;
+    }
+
+    .mv-image {
+        height: 360px;
+    }
+
+    .concept-image {
+        height: 260px;
+    }
+
+    /* 2列×2行のグリッド配置に変更 */
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .card-img-wrap {
+        height: 140px;
+    }
+}
+
+/* ==========================================
+   Page Header & Active Navigation
+   ========================================== */
+.nav ul li a.active {
+    color: var(--main-color);
+    border-bottom: 1px solid var(--main-color);
+    padding-bottom: 2px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--main-color);
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    letter-spacing: 0.08em;
+}
+
+/* ==========================================
+   Gallery Section
+   ========================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 24px;
+}
+
+.gallery-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 正方形に統一 */
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #f2efe9;
+    margin-bottom: 12px;
+}
+
+.gallery-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* ホバー時に優しく拡大（静かな高級感） */
+.gallery-item:hover .gallery-img-wrap img {
+    transform: scale(1.04);
+}
+
+.gallery-info {
+    font-size: 0.75rem;
+}
+
+.gallery-category {
+    display: block;
+    color: var(--main-color);
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.gallery-title {
+    color: var(--text-color);
+    letter-spacing: 0.05em;
+    font-weight: 400;
+}
+
+/* レスポンシブ対応 (768px以下) */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+    }
+}
+
+/* ==========================================
+   Instagram Link Styles
+   ========================================== */
+.social-links {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.social-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.4rem;        /* アイコンの大きさ */
+  color: #968c83;           /* サロンメインカラー（ニュアンスブラウン） */
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+  opacity: 0.6;
+  transform: translateY(-2px); /* ほんのり浮かび上がる効果 */
+}

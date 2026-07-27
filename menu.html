@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENU | un_nail (アンネイル)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome (アイコン用) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ----------------------------------
+       Base & Reset
+    ---------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      color: #333333;
+      background-color: #faf9f6; /* 上品で温かみのあるオフホワイト */
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: bottom;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ----------------------------------
+       Header
+    ---------------------------------- */
+    .header {
+      width: 100%;
+      padding: 30px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f2efe9;
+      border-bottom: 1px solid #e5e0d8;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+    }
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .nav-list {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+    .nav-list a {
+      transition: opacity 0.3s;
+    }
+    .nav-list a:hover {
+      opacity: 0.6;
+    }
+    /* ナビゲーションの現在のページ（アクティブ状態）を少し目立たせる */
+    .nav-list a.active {
+      color: #968c83; /* ニュアンスブラウン */
+      font-weight: 500;
+      border-bottom: 1.5px solid #968c83;
+      padding-bottom: 2px;
+    }
+
+    /* ----------------------------------
+       Main Layout & Spacing (引き算のデザイン)
+    ---------------------------------- */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-title h1 {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: #4a4643;
+      background-color: #e8e3dd; /* 上品なグレージュ・ニュアンスカラー */
+      padding: 8px 32px;
+      border-radius: 40px;      /* 丸みをつけてやわらかい印象に */
+      margin-bottom: 12px; 
+    }
+    .page-title p {
+      font-size: 0.85rem;
+      color: #8c827a;
+      letter-spacing: 0.12em;
+    }
+
+    /* メイン画像（Menu.png） */
+    .menu-hero-img {
+      width: 100%;
+      max-width: 700px;  /* 広がりすぎない綺麗なサイズに制限 */
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px; /* 角を少し丸めて柔らかく */
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* ほんのり影をつけて立体感 */
+    }
+
+    /* ----------------------------------
+       Menu Section
+    ---------------------------------- */
+    .menu-category {
+      margin-bottom: 70px;
+    }
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: #5a544f;
+      padding: 10px 16px;
+      background-color: #f0ede8; /* 見出しの後ろにも淡いカラーを挿入 */
+      border-left: 3px solid #968c83; /* 左側にアクセント線 */
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 30px;
+      }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #eee;
+    }
+
+    /* 意味のカタマリ（.text-block）で改行崩れを防止 */
+    .text-block {
+      display: inline-block;
+    }
+
+    .item-info {
+      padding-right: 20px;
+    }
+    .item-name {
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .item-desc {
+      font-size: 0.8rem;
+      color: #777777;
+    }
+    .item-price {
+      font-size: 0.95rem;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    /* 注意事項・補足 */
+    .menu-notes {
+      margin-top: 60px;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+    .menu-notes ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+    .menu-notes li {
+      margin-bottom: 8px;
+    }
+    .menu-notes li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ----------------------------------
+       Footer
+    ---------------------------------- */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.75rem;
+      color: #aaa;
+      border-top: 1px solid #eaeaea;
+    }
+
+    /* ----------------------------------
+       Responsive
+    ---------------------------------- */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .menu-hero-img {
+        height: 220px;
+      }
+      .menu-item {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .item-price {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html">un_nail</a></div>
+  <nav>
+    <ul class="nav-list">
+      <li><a href="index.html">TOP</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="stylist.html">STYLIST</a></li>
+      <li><a href="access.html">ACCESS</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    
+    <div class="page-title">
+      <h1>MENU</h1>
+      <p>施術メニュー・料金</p>
+    </div>
+    
+    <div class="menu-hero-img-wrap">
+     <img src="images/Menu.png" alt="ネイルケア・ジェルネイルのイメージ" class="menu-hero-img">
+    </div>
+
+    <section class="menu-category">
+      <h2 class="category-title">HAND NAIL</h2>
+
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name"><span class="text-block">ワンカラー /</span> <span class="text-block">グラデーション</span></div>
+          <div class="item-desc">肌なじみの良い上品なカラーを1色お選びいただけます。（丁寧なウォーターケア込）</div>
+        </div>
+        <div class="item-price">¥8,800</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name"><span class="text-block">ミニマルアートコース</span></div>
+          <div class="item-desc">シンプルなニュアンスデザインや、極細のラインアートなど洗練されたデザイン。</div>
+        </div>
+        <div class="item-price">¥10,450</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name"><span class="text-block">おまかせ・</span><span class="text-block">持ち込みデザイン</span></div>
+          <div class="item-desc">お客様のお持ち込み画像やサロンのおすすめアートを落とし込みます。</div>
+        </div>
+        <div class="item-price">¥12,100〜</div>
+      </div>
+    </section>
+
+    <section class="menu-category">
+      <h2 class="category-title">CARE & REMOVAL</h2>
+
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name"><span class="text-block">プレミアム</span><span class="text-block">ネイルケア</span></div>
+          <div class="item-desc">爪の長さ・形整え、丁寧な甘皮処理、表面磨き、オイルトリートメント。</div>
+        </div>
+        <div class="item-price">¥4,400</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name"><span class="text-block">当店付け替えオフ</span></div>
+          <div class="item-desc">自爪への負担を最小限に抑えた丁寧なオフ。</div>
+        </div>
+        <div class="item-price">¥1,100</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name"><span class="text-block">他店付け替えオフ</span></div>
+          <div class="item-desc">他店でつけられたジェルのオフ。</div>
+        </div>
+        <div class="item-price">¥2,200</div>
+      </div>
+    </section>
+
+    <div class="menu-notes">
+      <ul>
+        <li>すべてのネイルメニューに「丁寧なウォーターケア」が含まれております。</li>
+        <li>価格はすべて税込表記です。</li>
+        <li>爪の状態や亀裂補強（1本 ¥550〜）の有無によって、お時間が前後する場合がございます。</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; un_nail All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

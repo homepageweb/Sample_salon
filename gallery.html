@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GALLERY | un_nail (アンネイル)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome (アイコン用) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ----------------------------------
+       Base & Reset
+    ---------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      color: #333333;
+      background-color: #faf9f6; /* 上品で温かみのあるオフホワイト */
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: bottom;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ----------------------------------
+       Header
+    ---------------------------------- */
+    .header {
+      width: 100%;
+      padding: 30px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f2efe9;
+      border-bottom: 1px solid #e5e0d8;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+    }
+    .nav-list {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+    .nav-list a {
+      transition: opacity 0.3s;
+    }
+    .nav-list a:hover {
+      opacity: 0.6;
+    }
+    .nav-list a.active {
+      color: #968c83; /* ニュアンスブラウン */
+      font-weight: 500;
+      border-bottom: 1.5px solid #968c83;
+      padding-bottom: 2px;
+    }
+
+    /* ----------------------------------
+       Main Layout & Spacing
+    ---------------------------------- */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-title h1 {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: #4a4643;
+      background-color: #e8e3dd; /* 上品なグレージュ */
+      padding: 8px 32px;
+      border-radius: 40px;      /* カプセル風の丸み */
+      margin-bottom: 12px; 
+    }
+    .page-title p {
+      font-size: 0.85rem;
+      color: #8c827a;
+      letter-spacing: 0.12em;
+    }
+
+    /* メイン画像 */
+    .gallery-hero-img-wrap {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .gallery-hero-img {
+      width: 100%;
+      max-width: 700px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    /* ----------------------------------
+       Gallery Section
+    ---------------------------------- */
+    .gallery-category {
+      margin-bottom: 70px;
+    }
+    .category-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: #5a544f;
+      padding: 10px 16px;
+      background-color: #f0ede8;
+      border-left: 3px solid #968c83;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 30px;
+    }
+
+    .text-block {
+      display: inline-block;
+    }
+
+    /* ギャラリーのグリッド配置 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 20px;
+    }
+
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: #eceae6;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center; /* 基本は中央揃え */
+      transition: transform 0.4s ease;
+    }
+
+    /* 画像の指先・爪が見切れないよう位置を上基準にするプロパー */
+    .gallery-item.align-top .gallery-img-wrap img {
+      object-position: center top;
+    }
+
+    .gallery-item:hover .gallery-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .gallery-info {
+      font-size: 0.8rem;
+    }
+
+    .gallery-item-category {
+      display: block;
+      color: #968c83;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .gallery-item-title {
+      color: #4a4643;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* 注意事項・補足（menu.htmlの補足スタイルと共通） */
+    .gallery-notes {
+      margin-top: 60px;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+    .gallery-notes ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+    .gallery-notes li {
+      margin-bottom: 8px;
+    }
+    .gallery-notes li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ----------------------------------
+       Footer
+    ---------------------------------- */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.75rem;
+      color: #aaa;
+      border-top: 1px solid #eaeaea;
+    }
+
+    /* ----------------------------------
+       Responsive
+    ---------------------------------- */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .gallery-hero-img {
+        height: 220px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="index.html">un_nail</a></div>
+  <nav>
+    <ul class="nav-list">
+      <li><a href="index.html">TOP</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="gallery.html" class="active">GALLERY</a></li>
+      <li><a href="stylist.html">STYLIST</a></li>
+      <li><a href="access.html">ACCESS</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="container">
+    
+    <!-- ページタイトル（MENUページと同デザイン） -->
+    <div class="page-title">
+      <h1>GALLERY</h1>
+      <p>デザインギャラリー</p>
+    </div>
+    
+    <!-- メインヒーロー画像 -->
+    <div class="gallery-hero-img-wrap">
+      <img src="images/Gallery.png" alt="ギャラリーのイメージ画像" class="gallery-hero-img">
+    </div>
+
+    <!-- ギャラリーコンテンツ（MENUページと同スタイルのカテゴリ見出し） -->
+    <section class="gallery-category">
+      <h2 class="category-title">DESIGN COLLECTION</h2>
+
+      <div class="gallery-grid">
+
+        <!-- 1. ナチュラルベージュグラデーション -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="images/Nudy.png" alt="ナチュラルベージュグラデーション">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-item-category">Simple Design</span>
+            <p class="gallery-item-title">Nudy Beige Gradient</p>
+          </div>
+        </div>
+
+        <!-- 2. ニュアンスラインアート -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="images/Nuance.png" alt="ニュアンスラインアート">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-item-category">Art Design</span>
+            <p class="gallery-item-title">Nuance Gold Line</p>
+          </div>
+        </div>
+
+        <!-- 3. シアーマグネットネイル -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="images/Sheer.png" alt="シアーマグネットネイル">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-item-category">Magnet</span>
+            <p class="gallery-item-title">Sheer Magnet Gloss</p>
+          </div>
+        </div>
+
+        <!-- 4. フレンチフレンチネイル（爪が見切れないよう align-top クラスを付与） -->
+        <div class="gallery-item align-top">
+          <div class="gallery-img-wrap">
+            <img src="images/Subtle.png" alt="フレンチフレンチネイル">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-item-category">French</span>
+            <p class="gallery-item-title">Subtle Skin French</p>
+          </div>
+        </div>
+
+        <!-- 5. ワンカラーマット仕上げ -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="images/Matte.png" alt="ワンカラーマット仕上げ">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-item-category">One Color</span>
+            <p class="gallery-item-title">Matte Soft Greige</p>
+          </div>
+        </div>
+
+        <!-- 6. クリアニュアンスミラー -->
+        <div class="gallery-item">
+          <div class="gallery-img-wrap">
+            <img src="images/Clear.png" alt="クリアニュアンスミラー">
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-item-category">Art Design</span>
+            <p class="gallery-item-title">Clear Mirror Water Accent</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 補足情報・注記 -->
+    <div class="gallery-notes">
+      <ul>
+        <li>お持ち込みデザインのご相談は、公式LINEの事前カウンセリングにて承っております。</li>
+        <li>お色味やパーツは、お客様のお肌のトーンや好みに合わせて微調整が可能です。</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; un_nail All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
